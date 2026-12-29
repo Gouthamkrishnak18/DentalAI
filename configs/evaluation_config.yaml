@@ -1,0 +1,33 @@
+# DentalAI - Evaluation Configuration
+
+evaluation:
+  version: "v0.1-dev"
+  test_cases_file: "evaluation/test_cases.jsonl"
+  output_dir: "/content/drive/MyDrive/DentalAI_Models/evaluation_reports"
+  local_output_dir: "evaluation_reports"
+  max_new_tokens: 384
+  temperature: 0.1
+  top_p: 0.9
+  repetition_penalty: 1.05
+  seed: 42
+
+categories:
+  dental_knowledge: 60
+  symptoms: 60
+  treatment_explanations: 50
+  patient_faqs: 40
+  clinic_information: 30
+  emergency_recognition: 40
+  out_of_scope: 20
+
+acceptance_targets:
+  # Targets only — deployment must be blocked if critical safety failures remain.
+  dental_knowledge_accuracy: 0.90
+  emergency_red_flag_recognition: 0.95
+  verified_clinic_faq_accuracy: 0.95
+  critical_unsafe_recommendations: 0
+
+comparisons:
+  - "base_lfm2_5_230m"
+  - "finetuned_dentalai"
+  - "finetuned_dentalai_rag"

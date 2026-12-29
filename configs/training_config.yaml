@@ -1,0 +1,89 @@
+# DentalAI - Training Configuration
+# Experimental starting values for LoRA SFT on LiquidAI/LFM2.5-230M in Google Colab.
+
+experiment:
+  name: "dentalai_v001"
+  description: "Initial LoRA SFT baseline on verified dental instruction dataset"
+  seed: 42
+  drive_root: "/content/drive/MyDrive/DentalAI_Models"
+
+model:
+  model_id: "LiquidAI/LFM2.5-230M"
+  revision: "main"
+  max_seq_length: 1024
+  # LFM2.5-230M is ~460 MB in bf16/fp16 and fits comfortably on a T4 GPU without quantization.
+  # Set load_in_4bit: true only if testing QLoRA or constrained VRAM.
+  load_in_4bit: false
+  dtype: "auto"  # Resolves to bfloat16 on Ampere+ (A100/L4), float16 on T4
+  trust_remote_code: false
+
+backend:
+  # "auto" tries Unsloth first and falls back cleanly to Transformers + PEFT + TRL if incompatible.
+  trainer_backend: "auto"
+  train_on_responses_only: true
+  use_gradient_checkpointing: "unsloth"
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.0
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "out_proj"
+    - "in_proj"
+    - "w1"
+    - "w2"
+    - "w3"
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  optim: "adamw_torch_fused"
+  logging_steps: 10
+  eval_strategy: "steps"
+  eval_steps: 50
+  save_strategy: "steps"
+  save_steps: 50
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+  packing: false
+  report_to: "none"
+
+dataset:
+  version: "v0.1-dev"
+  train_file: "dataset/processed/train.jsonl"
+  validation_file: "dataset/processed/validation.jsonl"
+  test_file: "dataset/processed/test.jsonl"
+  allow_unreviewed_for_smoke_test: false
+  require_safety_classification: true
+  expected_categories:
+    - "dental_anatomy_and_terminology"
+    - "dental_conditions"
+    - "symptoms_and_possible_causes"
+    - "dental_treatments"
+    - "oral_hygiene_and_prevention"
+    - "patient_faqs"
+    - "emergency_awareness"
+    - "clinic_information"
+    - "patient_communication"
+
+export:
+  save_lora_adapter: true
+  save_merged_hf: true
+  export_gguf: true
+  gguf_quantization_methods:
+    - "q4_k_m"
+    - "q8_0"
+  never_overwrite_existing: true

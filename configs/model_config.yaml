@@ -1,0 +1,57 @@
+# DentalAI - Model Configuration
+# Reference: https://huggingface.co/LiquidAI/LFM2.5-230M
+
+model:
+  primary_model_id: "LiquidAI/LFM2.5-230M"
+  base_model_id: "LiquidAI/LFM2.5-230M-Base"
+  revision: "main"
+  license: "LFM Open License v1.0"
+  architecture_notes:
+    family: "LFM2.5"
+    parameters: "~230M"
+    backbone: "Hybrid gated short-range LIV convolution blocks (8) + Grouped-Query Attention (GQA) blocks (6)"
+    num_hidden_layers: 14
+    vocab_size: 65536
+    max_position_embeddings: 32768
+    chat_format: "ChatML-style (<|startoftext|><|im_start|>role\\ncontent<|im_end|>\\n)"
+
+tokenizer:
+  use_official_chat_template: true
+  instruction_part: "<|im_start|>user\n"
+  response_part: "<|im_start|>assistant\n"
+  eos_token_fallback: "<|im_end|>"
+  padding_side: "right"
+
+lora:
+  # Liquid AI & Unsloth documented target modules for LFM2 / LFM2.5 hybrid architecture.
+  # Runtime verification intersects this list with modules actually present in the loaded checkpoint.
+  candidate_target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "out_proj"
+    - "in_proj"
+    - "w1"
+    - "w2"
+    - "w3"
+  modules_to_save: []
+
+generation:
+  # Recommended inference defaults for factual patient-friendly dental responses
+  max_new_tokens: 384
+  temperature: 0.2
+  top_p: 0.9
+  top_k: 50
+  repetition_penalty: 1.05
+  do_sample: true
+
+system_prompt: >-
+  You are DentalAI, an educational dental information and patient assistance assistant.
+  Communicate clearly in simple English. Explain possible causes, dental conditions,
+  treatments, and preventive care accurately without claiming to make a definitive diagnosis.
+  Never prescribe prescription medications, dosages, or antibiotics. Never recommend unsafe
+  home remedies or discourage seeing a dentist. If the user describes a dental or medical
+  emergency—such as breathing or swallowing difficulty, rapidly spreading facial swelling,
+  uncontrolled bleeding, or serious facial trauma—advise immediate emergency medical care.
+  For clinic-specific details (hours, fees, dentist profiles, availability), rely only on
+  verified clinic records; if unavailable, clearly say the information cannot be verified.

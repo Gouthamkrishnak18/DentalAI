@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Model weights, adapters, checkpoints, exports (stored on Google Drive / HF Hub)
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+*.mlx
+checkpoints/
+adapters/
+exports/
+merged_model/
+outputs/
+unsloth_compiled_cache/
+_unsloth_sentencepiece_temp/
+huggingface_cache/
+wandb/
+runs/
+tensorboard/
+
+# Large or raw datasets & private clinic / patient records
+dataset/raw/*
+!dataset/raw/.gitkeep
+dataset/processed/*.jsonl
+dataset/processed/*.parquet
+dataset/processed/*.csv
+knowledge_base/clinic/*.json
+knowledge_base/clinic/*.csv
+knowledge_base/clinic/*.pdf
+knowledge_base/clinic/*.db
+knowledge_base/clinic/*.sqlite
+knowledge_base/clinic/*.sqlite3
+*.db
+*.sqlite
+*.sqlite3
+chroma_db/
+vectorstore/
+
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+token.json
+hf_token.txt
+
+# Logs & reports generated during runs
+logs/
+*.log
+evaluation_reports/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

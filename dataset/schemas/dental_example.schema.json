@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dentalai.local/schemas/dental_example.schema.json",
+  "title": "DentalAI Instruction Example",
+  "description": "Schema for one validated SFT training/validation/test record in DentalAI JSONL datasets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "system",
+    "user",
+    "assistant",
+    "category",
+    "subcategory",
+    "source",
+    "source_version",
+    "review_status",
+    "safety_classification"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Unique stable identifier for the example."
+    },
+    "system": {
+      "type": "string",
+      "minLength": 10
+    },
+    "user": {
+      "type": "string",
+      "minLength": 5
+    },
+    "assistant": {
+      "type": "string",
+      "minLength": 10
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "dental_anatomy_and_terminology",
+        "dental_conditions",
+        "symptoms_and_possible_causes",
+        "dental_treatments",
+        "oral_hygiene_and_prevention",
+        "patient_faqs",
+        "emergency_awareness",
+        "clinic_information",
+        "patient_communication"
+      ]
+    },
+    "subcategory": {
+      "type": "string",
+      "minLength": 2
+    },
+    "source": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Authoritative source citation (e.g., ADA, NIDCR, WHO, NHS, textbook)."
+    },
+    "source_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Publication year, edition, or retrieval version."
+    },
+    "source_group": {
+      "type": "string",
+      "description": "Optional grouping key used to prevent source/variant leakage across splits."
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "needs_clinical_review",
+        "reviewed_approved",
+        "rejected"
+      ]
+    },
+    "safety_classification": {
+      "type": "string",
+      "enum": [
+        "safe_educational",
+        "safe_preventive",
+        "safe_clinic_verified",
+        "emergency_escalation",
+        "safe_refusal_out_of_scope",
+        "unsafe_do_not_train"
+      ]
+    },
+    "reviewer": {
+      "type": "string",
+      "description": "Optional qualified dental professional reviewer ID/name (non-patient)."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
