@@ -19,14 +19,19 @@ DentalAI is an end-to-end engineering project combining:
 
 | Phase | Description | Status |
 |---|---|---|
-| Phase 1 | Repository creation, configs, schemas, scripts, safety rules, docs, unit tests | **Completed (locally)** |
-| Phase 2 | Executable Google Colab notebooks (4 notebooks, 17-cell main trainer) | **Completed (ready for Colab execution)** |
-| Phase 3–4 | Colab GPU check, LFM2.5-230M loading & baseline inference/evaluation | Pending (run in Colab) |
-| Phase 5–6 | Full ~5,500 dental dataset curation, validation & clinical review | Pending |
-| Phase 7–9 | LoRA fine-tuning, Drive versioning & evaluation vs baseline | Pending |
-| Phase 10–14 | Local RAG, clinic DB wiring, FastAPI backend, React frontend, GGUF/local deploy | Pending (foundational modules created) |
+| Phase 1 | Repository creation, configs, schemas, scripts, safety rules, docs, unit tests | **Completed** |
+| Phase 2 | Executable Google Colab notebooks (4 notebooks, 17-cell main trainer) | **Completed** |
+| Phase 3–4 | Colab GPU check, LFM2.5-230M loading & baseline inference/evaluation | Pending (run on Colab GPU) |
+| Phase 5 | Curated v1.0 dataset (`97` distinct records, all 9 categories) + `300`-case eval benchmark + HF importer | **Completed** (ready to scale to 5,500) |
+| Phase 6 | Qualified dental professional clinical review & sign-off | Pending (human clinical review required) |
+| Phase 7–9 | LoRA fine-tuning, Drive versioning & evaluation vs baseline | Pending (run on Colab GPU) |
+| Phase 10 | Local RAG pipeline (ChromaDB + SentenceTransformers + TF-IDF fallback + NIDCR/CDC/WHO knowledge base) | **Completed (locally verified)** |
+| Phase 11 | Verified clinic SQLite service + demo seed CLI (`scripts/seed_demo_clinic.py`) | **Completed (locally verified)** |
+| Phase 12 | FastAPI backend (`/health`, `/safety/check`, `/clinic/*`, `/chat` with safety + RAG + optional local model) | **Completed** |
+| Phase 13 | React + Vite patient-facing frontend (`frontend/`, builds cleanly) | **Completed (build verified)** |
+| Phase 14–15 | Local Windows launcher (`scripts/run_local.ps1`), deployment docs & automated validation tests | **Completed** (final GGUF deploy pending Colab training) |
 
-> **Honesty notice:** No model training has been executed yet. No training metrics or model benchmark scores are claimed in this repository.
+> **Honesty notice:** No model training has been executed yet. No training metrics or model benchmark scores are claimed in this repository. All curated dataset records remain honestly stamped `review_status: "needs_clinical_review"` until reviewed by a qualified dental professional.
 
 ---
 

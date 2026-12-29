@@ -1,0 +1,25 @@
+# DentalAI - Local Backend & RAG Dependencies (Zero External AI APIs)
+# Install with: pip install -r requirements-local.txt
+
+# Backend API
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+pyyaml>=6.0.1
+httpx>=0.27.0
+
+# Dataset validation & tooling
+jsonschema>=4.22.0
+pytest>=8.3.0
+
+# Local RAG (ChromaDB + SentenceTransformers)
+# Note: Backend falls back cleanly to built-in lexical TF-IDF retrieval if these
+# heavy packages are not yet installed in a lightweight dev environment.
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# Local model inference (optional until trained weights are downloaded from Drive)
+# torch>=2.4.0
+# transformers>=4.55.0
+# peft>=0.14.0
+# accelerate>=1.0.0

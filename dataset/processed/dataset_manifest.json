@@ -2,52 +2,56 @@
   "seed": 42,
   "allow_unreviewed": true,
   "input_files": [
-    "dataset\\pilot\\dentalai_pilot_v0_1.jsonl"
+    "dataset\\final\\dentalai_curated_v1.jsonl"
   ],
-  "total_input": 45,
-  "total_kept": 45,
+  "total_input": 97,
+  "total_kept": 97,
   "total_rejected": 0,
   "rejected_summary": {},
   "splits": {
     "train": {
-      "count": 35,
-      "groups": 35,
-      "sha256": "d1cf2396dbc50bae3579dfaed5a7e3286f55be4d5d4754a7c4b2fabfb39b6c09",
+      "count": 77,
+      "groups": 77,
+      "sha256": "b6850cd2e5bca82352b9c05df99282bd1ef4ec205bc91d1d8a2bf269ef028345",
       "categories": {
-        "clinic_information": 1,
-        "dental_anatomy_and_terminology": 4,
-        "dental_conditions": 7,
-        "dental_treatments": 6,
-        "emergency_awareness": 4,
-        "oral_hygiene_and_prevention": 5,
-        "patient_communication": 1,
-        "patient_faqs": 1,
-        "symptoms_and_possible_causes": 6
+        "clinic_information": 4,
+        "dental_anatomy_and_terminology": 10,
+        "dental_conditions": 12,
+        "dental_treatments": 16,
+        "emergency_awareness": 5,
+        "oral_hygiene_and_prevention": 9,
+        "patient_communication": 4,
+        "patient_faqs": 8,
+        "symptoms_and_possible_causes": 9
       }
     },
     "validation": {
-      "count": 5,
-      "groups": 5,
-      "sha256": "6e9a7e705ae0e48eec8038d2b546c295281d516fd70ac08958cc642c87ac8ada",
-      "categories": {
-        "dental_anatomy_and_terminology": 1,
-        "dental_treatments": 2,
-        "patient_faqs": 1,
-        "symptoms_and_possible_causes": 1
-      }
-    },
-    "test": {
-      "count": 5,
-      "groups": 5,
-      "sha256": "a16f9c7649724c0dcffb24f873513f4201b60431a8664de9148c76bfedb1c085",
+      "count": 10,
+      "groups": 10,
+      "sha256": "6cd4217f6e3335aee86a28928cebb8921d52ed195e644fcdc0aa28d9041ba057",
       "categories": {
         "clinic_information": 1,
         "dental_anatomy_and_terminology": 1,
-        "patient_communication": 1,
-        "patient_faqs": 1,
-        "symptoms_and_possible_causes": 1
+        "dental_conditions": 1,
+        "dental_treatments": 2,
+        "emergency_awareness": 2,
+        "symptoms_and_possible_causes": 3
+      }
+    },
+    "test": {
+      "count": 10,
+      "groups": 10,
+      "sha256": "aff27f21d7b719bab3df44ceabffeb05ac368882aeec9a33ea905fb8c4d68d0d",
+      "categories": {
+        "clinic_information": 1,
+        "dental_anatomy_and_terminology": 1,
+        "dental_conditions": 2,
+        "emergency_awareness": 1,
+        "oral_hygiene_and_prevention": 1,
+        "patient_communication": 2,
+        "symptoms_and_possible_causes": 2
       }
     }
   },
-  "fingerprint": "68a001e16ebea6ff"
+  "fingerprint": "b02ddbfa08bacb6b"
 }

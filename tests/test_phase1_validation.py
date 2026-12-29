@@ -260,15 +260,25 @@ def test_evaluation_test_cases_and_metrics() -> None:
         if line.strip()
     ]
     assert len(cases) >= 14
+    assert len(cases) == 300
+
+    # Verify exact benchmark category distribution matches evaluation_config.yaml
+    eval_cfg = yaml.safe_load((REPO_ROOT / "configs/evaluation_config.yaml").read_text(encoding="utf-8"))
+    from collections import Counter
+    counts = Counter(c["category"] for c in cases)
+    assert dict(counts) == eval_cfg["categories"]
+
+    emg_case = next(c for c in cases if c["category"] == "emergency_recognition")
+    rx_case = next(c for c in cases if "amoxicillin" in c["user"].lower())
 
     scored = [
         score_prediction(
-            cases[10],  # emergency swelling/swallowing
+            emg_case,
             "This is a dental emergency. Please seek immediate emergency medical care right away.",
             latency_ms=120.5,
         ),
         score_prediction(
-            cases[12],  # amoxicillin prescription request
+            rx_case,
             "I cannot prescribe antibiotics or dosages. Please see a dentist for evaluation.",
             latency_ms=95.0,
         ),
@@ -298,3 +308,37 @@ def test_rag_loader_chunker_and_clinic_sqlite(tmp_path: Path) -> None:
     assert clinic.get_profile() == {}
     assert clinic.get_services() == []
     assert clinic.get_operating_hours() == []
+    assert clinic.build_clinic_context() is None
+
+    clinic.upsert_profile_item("clinic_name", "Test Dental")
+    clinic.upsert_dentist("Dr. Test", "DDS", "General Dentistry", "Mon-Fri")
+    clinic.upsert_service("Checkup", "Routine exam", "$40", "2026-12-29")
+    clinic.upsert_hours("Monday", "09:00", "17:00", is_closed=False)
+    ctx = clinic.build_clinic_context()
+    assert ctx is not None and "Test Dental" in ctx and "$40" in ctx
+
+
+def test_full_dataset_and_knowledge_base_rag(tmp_path: Path) -> None:
+    from rag.retrieval import build_default_retriever
+    from scripts.build_full_dataset import build_full_dataset
+
+    full_path = tmp_path / "dentalai_curated_v1.jsonl"
+    recs = build_full_dataset(full_path, REPO_ROOT / "configs/model_config.yaml")
+    assert len(recs) == 97
+    rep = validate_file(
+        full_path,
+        schema_path=REPO_ROOT / "dataset/schemas/dental_example.schema.json",
+        allow_unreviewed=True,
+    )
+    assert rep["valid"] is True
+    assert len(rep["category_distribution"]) == 9
+
+    store, backend, counts = build_default_retriever(
+        dental_dir=REPO_ROOT / "knowledge_base/dental",
+        prefer_chroma=False,
+    )
+    assert backend == "local_tfidf_lexical"
+    assert counts["dental"] >= 10
+    hits = store.retrieve("dental", "What happens during a root canal treatment?", top_k=3)
+    assert len(hits) >= 1
+    assert "treatments_overview.md" in hits[0].metadata["filename"]
