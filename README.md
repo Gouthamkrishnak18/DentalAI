@@ -2,7 +2,7 @@
 
 **Specialized Local Dental Intelligence & Patient Assistance System Powered by Fine-Tuned `LiquidAI/LFM2.5-230M`**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gouthamkrishnak2003/DentalAI/blob/main/notebooks/DentalAI_Colab_Training.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Gouthamkrishnak18/DentalAI/blob/main/notebooks/DentalAI_Colab_Training.ipynb)
 
 DentalAI is an end-to-end engineering project combining:
 - A LoRA fine-tuned **`LiquidAI/LFM2.5-230M`** Small Language Model (hybrid gated short-range convolution + GQA backbone)
@@ -34,10 +34,10 @@ DentalAI is an end-to-end engineering project combining:
 
 | Notebook | Purpose | Link |
 |---|---|---|
-| `DentalAI_Colab_Training.ipynb` | 17-cell end-to-end LoRA SFT pipeline (GPU check → Drive → GitHub → Train → Save → Eval → Export) | [Open in Colab](https://colab.research.google.com/github/gouthamkrishnak2003/DentalAI/blob/main/notebooks/DentalAI_Colab_Training.ipynb) |
-| `DentalAI_Dataset_Preparation.ipynb` | Validate, deduplicate, and create leakage-safe splits + Drive upload | [Open in Colab](https://colab.research.google.com/github/gouthamkrishnak2003/DentalAI/blob/main/notebooks/DentalAI_Dataset_Preparation.ipynb) |
-| `DentalAI_Model_Evaluation.ipynb` | Compare `LFM2.5-230M`, `LFM2.5-230M-Base`, and fine-tuned DentalAI | [Open in Colab](https://colab.research.google.com/github/gouthamkrishnak2003/DentalAI/blob/main/notebooks/DentalAI_Model_Evaluation.ipynb) |
-| `DentalAI_Inference_Testing.ipynb` | Interactive testing (symptoms, treatments, emergencies, clinic fallback) | [Open in Colab](https://colab.research.google.com/github/gouthamkrishnak2003/DentalAI/blob/main/notebooks/DentalAI_Inference_Testing.ipynb) |
+| `DentalAI_Colab_Training.ipynb` | 17-cell end-to-end LoRA SFT pipeline (GPU check → Drive → GitHub → Train → Save → Eval → Export) | [Open in Colab](https://colab.research.google.com/github/Gouthamkrishnak18/DentalAI/blob/main/notebooks/DentalAI_Colab_Training.ipynb) |
+| `DentalAI_Dataset_Preparation.ipynb` | Validate, deduplicate, and create leakage-safe splits + Drive upload | [Open in Colab](https://colab.research.google.com/github/Gouthamkrishnak18/DentalAI/blob/main/notebooks/DentalAI_Dataset_Preparation.ipynb) |
+| `DentalAI_Model_Evaluation.ipynb` | Compare `LFM2.5-230M`, `LFM2.5-230M-Base`, and fine-tuned DentalAI | [Open in Colab](https://colab.research.google.com/github/Gouthamkrishnak18/DentalAI/blob/main/notebooks/DentalAI_Model_Evaluation.ipynb) |
+| `DentalAI_Inference_Testing.ipynb` | Interactive testing (symptoms, treatments, emergencies, clinic fallback) | [Open in Colab](https://colab.research.google.com/github/Gouthamkrishnak18/DentalAI/blob/main/notebooks/DentalAI_Inference_Testing.ipynb) |
 
 ---
 
