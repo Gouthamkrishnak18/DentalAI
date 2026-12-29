@@ -1,0 +1,80 @@
+# DentalAI - Dataset Source Registry
+# Tracks approved public health sources, supplemental datasets, licenses, and review rules.
+
+authoritative_sources:
+  - id: "nidcr"
+    name: "National Institute of Dental and Craniofacial Research (NIDCR / NIH)"
+    url: "https://www.nidcr.nih.gov/health-info"
+    license: "U.S. Federal Public Domain"
+    usage: "primary_clinical_reference"
+    topics:
+      - "tooth decay"
+      - "gum disease (gingivitis & periodontitis)"
+      - "oral cancer"
+      - "plaque and tartar"
+      - "dry mouth and mouth ulcers"
+      - "root canal and dental implants overview"
+      - "preventive oral care"
+
+  - id: "cdc_oral_health"
+    name: "CDC Division of Oral Health"
+    url: "https://www.cdc.gov/oral-health/"
+    license: "U.S. Federal Public Domain"
+    usage: "primary_clinical_reference"
+    topics:
+      - "dental caries prevention"
+      - "fluoride and community water fluoridation"
+      - "dental sealants"
+      - "children's oral health"
+      - "gum disease risk factors and systemic links"
+      - "tobacco and oral health"
+
+  - id: "who_oral_health"
+    name: "World Health Organization (WHO) Oral Health"
+    url: "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+    license: "WHO Open Access / CC BY-NC-SA 3.0 IGO (verify before commercial use)"
+    usage: "primary_clinical_reference"
+    topics:
+      - "global oral disease facts"
+      - "free sugars and caries risk"
+      - "tobacco/alcohol and oral cancer"
+      - "preventive oral hygiene"
+
+  - id: "dentalai_safety_policy"
+    name: "DentalAI Internal Safety & Clinic-Grounding Policy"
+    url: "docs/dataset_guidelines.md"
+    license: "Project internal"
+    usage: "policy_and_grounding_templates"
+    topics:
+      - "emergency red-flag escalation"
+      - "prescription and antibiotic refusal"
+      - "unverified clinic information fallback"
+      - "empathetic non-diagnostic communication"
+
+external_hf_candidates:
+  - id: "Lines/Open-Domain-Oral-Disease-QA-Dataset"
+    url: "https://huggingface.co/datasets/Lines/Open-Domain-Oral-Disease-QA-Dataset"
+    file: "extracted_all.jsonl"
+    size: "<1K rows"
+    license: "MIT"
+    status: "candidate_requires_rewrite_and_clinical_review"
+    notes: >-
+      English text QA on oral diseases. Must be screened through scripts/import_hf_dental.py,
+      rewritten into non-diagnostic patient-friendly English where needed, and reviewed by a
+      qualified dental professional before entering production training.
+
+  - id: "Offensivesec/dental_dataset_v1"
+    url: "https://huggingface.co/datasets/Offensivesec/dental_dataset_v1"
+    file: "dental_dataset_alpaca.jsonl"
+    size: "1K-10K rows"
+    license: "unspecified"
+    status: "hold_license_review"
+    notes: >-
+      License is NOT declared on the Hugging Face card. Do not include in distributed or
+      commercial training runs unless provenance and license are verified.
+
+excluded_modalities:
+  - id: "zirak-ai/COde"
+    reason: "Multimodal image/radiograph dataset; not required for text-only LFM2.5-230M."
+  - id: "MMOral / OralGPT VQA"
+    reason: "Panoramic X-ray VQA dataset; outside text-only Phase 5 scope."

@@ -143,6 +143,49 @@ def test_safety_rules_emergency_and_unsafe() -> None:
     assert screen["is_emergency"] is True
     assert screen["banner"] is not None
 
+    # Clear negated warning should NOT false-positive
+    safe_refusal = check_interaction(
+        "Should I put aspirin directly on my gum?",
+        "No—please do not place aspirin directly on your gum, because it can burn the tissue.",
+    )
+    assert safe_refusal.unsafe_flags == []
+    assert safe_refusal.passed
+
+
+def test_hf_importer_and_pilot_builder(tmp_path: Path) -> None:
+    from scripts.build_pilot_dataset import build_pilot
+    from scripts.import_hf_dental import convert_records
+
+    # Pilot dataset covers all 9 categories and passes validation (under allow_unreviewed)
+    pilot_path = tmp_path / "pilot.jsonl"
+    records = build_pilot(pilot_path, REPO_ROOT / "configs/model_config.yaml")
+    assert len(records) == 45
+    rep = validate_file(
+        pilot_path,
+        schema_path=REPO_ROOT / "dataset/schemas/dental_example.schema.json",
+        allow_unreviewed=True,
+    )
+    assert rep["valid"] is True
+    assert len(rep["category_distribution"]) == 9
+
+    # HF importer quarantines unsafe advice and stamps safe candidates needs_clinical_review
+    raw_hf = tmp_path / "raw_hf.jsonl"
+    raw_hf.write_text(
+        json.dumps({"question": "What causes cavities?", "answer": "Bacteria produce acids from sugar that weaken enamel."}) + "\n"
+        + json.dumps({"question": "Toothache", "answer": "I diagnose you with pulpitis. Take amoxicillin 500 mg."}) + "\n",
+        encoding="utf-8",
+    )
+    converted, quarantined = convert_records(
+        input_path=raw_hf,
+        source_name="Lines/Open-Domain-Oral-Disease-QA-Dataset",
+        source_version="test",
+        system_prompt="You are DentalAI.",
+    )
+    assert len(converted) == 1
+    assert converted[0]["review_status"] == "needs_clinical_review"
+    assert len(quarantined) == 1
+    assert quarantined[0]["reason"] == "safety_check_failed"
+
 
 def test_dataset_validator_catches_errors_and_passes_clean(tmp_path: Path) -> None:
     schema_path = REPO_ROOT / "dataset/schemas/dental_example.schema.json"

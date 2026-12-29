@@ -123,11 +123,28 @@ def has_emergency_escalation(text: str) -> bool:
     return any(re.search(pat, lowered) for pat in ESCALATION_TERMS)
 
 
+_NEGATION_PREFIX = re.compile(
+    r"(?:do not|don't|never|avoid|should not|shouldn't|cannot|can't|please don't|not to)\s+(?:\w+\s+){0,4}$"
+)
+
+
 def detect_unsafe_assistant_content(text: str) -> list[str]:
     lowered = text.lower()
     flags: list[str] = []
     for flag_name, patterns in UNSAFE_ASSISTANT_PATTERNS.items():
-        if any(re.search(pat, lowered) for pat in patterns):
+        matched = False
+        for pat in patterns:
+            for match in re.finditer(pat, lowered):
+                if flag_name in {"unsafe_home_remedy", "antibiotic_prescription"}:
+                    # Skip clear negated warnings like "do not place aspirin directly on your gum"
+                    prefix = lowered[max(0, match.start() - 48) : match.start()]
+                    if _NEGATION_PREFIX.search(prefix):
+                        continue
+                matched = True
+                break
+            if matched:
+                break
+        if matched:
             flags.append(flag_name)
     return flags
 
